@@ -5,8 +5,11 @@ find_package(argparse REQUIRED)
 
 set(CMAKE_CXX_STANDARD 23)
 
-SET(EXPERIMENTAL_LIBRARY "-fexperimental-library")
-SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${EXPERIMENTAL_LIBRARY}")
+if (APPLE)
+  message(STATUS "Set experimental library for using parallel execution")
+  SET(EXPERIMENTAL_LIBRARY "-fexperimental-library")
+  SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${EXPERIMENTAL_LIBRARY}")
+endif()
 
 # Make sure to generate compile_commands.json
 SET(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
