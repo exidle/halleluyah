@@ -3,7 +3,7 @@ project(halelluya CXX)
 
 find_package(argparse REQUIRED)
 
-set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD 20)
 
 if (APPLE)
   message(STATUS "Set experimental library for using parallel execution")
@@ -15,4 +15,4 @@ endif()
 SET(CMAKE_EXPORT_COMPILE_COMMANDS ON CACHE INTERNAL "")
 
 add_executable(${PROJECT_NAME} src/main.cpp)
-target_link_libraries(${PROJECT_NAME} PRIVATE argparse::argparse)
+target_link_libraries(${PROJECT_NAME} PRIVATE argparse::argparse pthread)
